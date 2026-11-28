@@ -286,6 +286,8 @@ footer a:hover { color: var(--ink); }
 
 /* Course page: the exam. */
 .cat--exam { margin-top: 14px; background: rgba(127, 224, 181, 0.07); box-shadow: inset 0 0 0 1px rgba(127, 224, 181, 0.35); }
+/* Exams switched off: still visible, but dimmed and not clickable. */
+.cat--soon, .cat--soon:hover { opacity: .55; cursor: default; background: rgba(127, 224, 181, 0.07); box-shadow: inset 0 0 0 1px rgba(127, 224, 181, 0.35); }
 .exam-meta { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .exam-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .exam-actions .btn:disabled { opacity: .35; cursor: default; }

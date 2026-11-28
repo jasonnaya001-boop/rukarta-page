@@ -4,9 +4,14 @@
 (function () {
   'use strict';
 
+  // The exams are switched off for now: the cards on the course page stay visible but cannot be opened.
+  // Set this to true to open them again. course.js reads the same flag.
+  var ENABLED = false;
+  window.RUKARTA_EXAMS_ENABLED = ENABLED;
+
   var exams = window.RUKARTA_EXAMS || {};
   var root = document.querySelector('[data-course-exam]');
-  if (!root) return;
+  if (!root || !ENABLED) return;
 
   var text = {
     title: function (n) { return 'Экзамен Rukarta по русским глаголам. Часть ' + n; },

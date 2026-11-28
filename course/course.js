@@ -33,6 +33,7 @@
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Rukarta Russian Verbs Exam \u00b7 Part ' + n; },
       examNote: '80 questions, entirely in Russian.',
+      examSoon: 'Coming soon',
       home: 'Rukarta Official Course'
     },
     es: {
@@ -61,6 +62,7 @@
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Examen Rukarta de verbos rusos \u00b7 Parte ' + n; },
       examNote: '80 preguntas, totalmente en ruso.',
+      examSoon: 'Pr\u00f3ximamente',
       home: 'Curso oficial de Rukarta'
     }
   }[language];
@@ -245,10 +247,13 @@
         cards.appendChild(card);
       });
       block.appendChild(cards);
-      var exam = el('a', 'cat cat--exam');
-      exam.href = '#exam-' + (semester + 1);
+      // While the exams are switched off (see exam.js) the card is shown but is not a link.
+      var examsOpen = window.RUKARTA_EXAMS_ENABLED === true;
+      var exam = el(examsOpen ? 'a' : 'div', examsOpen ? 'cat cat--exam' : 'cat cat--exam cat--soon');
+      if (examsOpen) exam.href = '#exam-' + (semester + 1);
+      else exam.setAttribute('aria-disabled', 'true');
       exam.appendChild(el('span', 'cat__name', text.examTitle(semester + 1)));
-      exam.appendChild(el('small', '', text.examNote));
+      exam.appendChild(el('small', '', examsOpen ? text.examNote : text.examSoon));
       block.appendChild(exam);
       grid.appendChild(block);
       start += group.length;
@@ -288,7 +293,7 @@
   function route() {
     var id = decodeURIComponent(window.location.hash.slice(1));
     // The exam pages (#exam-1, #exam-2) are drawn by exam.js, which shows and hides its own section.
-    if (/^exam-[12]$/.test(id)) {
+    if (window.RUKARTA_EXAMS_ENABLED === true && /^exam-[12]$/.test(id)) {
       home.hidden = true;
       view.hidden = true;
       return;
