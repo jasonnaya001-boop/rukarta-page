@@ -269,21 +269,15 @@
     if (!note) return section;
     var wrap = el('section', 'week-note');
     wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
-    [note].concat(note.parts).forEach(function (part) {
-      var block = el('div', 'week-note__cat');
-      var title = el('h4', 'week-note__name');
-      if (part === note) {
-        // The week's own page: its name links to it.
-        var link = el('a', '', part.name);
-        link.href = note.link;
-        title.appendChild(link);
-      } else {
-        title.textContent = part.name;
-      }
-      block.appendChild(title);
-      block.appendChild(el('p', 'week-note__useful', part.useful));
-      wrap.appendChild(block);
-    });
+    var block = el('div', 'week-note__cat');
+    var title = el('h4', 'week-note__name');
+    // The name links to the week's own page.
+    var link = el('a', '', note.name);
+    link.href = note.link;
+    title.appendChild(link);
+    block.appendChild(title);
+    block.appendChild(el('p', 'week-note__useful', note.useful));
+    wrap.appendChild(block);
     section.appendChild(wrap);
     return section;
   }
