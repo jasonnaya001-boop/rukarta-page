@@ -216,6 +216,9 @@ h2 { font-size: clamp(30px, 3.8vw, 46px); }
 
 /* The syllabus and Week 0 pages are articles, not sections, so they get the page's side padding here. */
 article.course-page { padding: 56px var(--pad) 96px; }
+/* Subtitles inside an article get space above and below, so the text under them does not touch. */
+article.course-page h3 { margin: 48px 0 14px; }
+article.course-page h4 { margin: 32px 0 12px; }
 
 /* The syllabus: what the course is and what to expect. */
 .syllabus { margin: 40px 0 0; max-width: 72ch; }
