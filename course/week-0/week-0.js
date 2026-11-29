@@ -1,5 +1,5 @@
-// Week 0: the Russian alphabet. Each letter shows the English sound, the closest Spanish letter,
-// and one whole Russian word with a play button. The play buttons play recorded clips from /course/week-0/audio/
+// Week 0: the Russian alphabet. Each letter shows its sound compared with the page's own language
+// (English on the English page, Spanish on the Spanish page), and one whole Russian word with a play button. The play buttons play recorded clips from /course/week-0/audio/
 // (one MP3 per word). If a clip cannot load, the browser's own Russian voice is used instead.
 (function () {
   'use strict';
@@ -9,8 +9,7 @@
   var text = {
     en: {
       letter: 'Letter',
-      english: 'Sounds like (English)',
-      spanish: 'Spanish letter',
+      comparison: 'Sounds like (English)',
       word: 'Word (tap to listen)',
       play: 'Listen: ',
       noMatch: 'no exact match',
@@ -18,8 +17,7 @@
     },
     es: {
       letter: 'Letra',
-      english: 'Suena como (inglés)',
-      spanish: 'Letra equivalente (español)',
+      comparison: 'Letra equivalente (español)',
       word: 'Palabra (toca para escuchar)',
       play: 'Escuchar: ',
       noMatch: 'no hay equivalente',
@@ -27,7 +25,8 @@
     }
   }[language];
 
-  // The 33 letters in alphabet order. "en" is the English sound; "es" is the closest Spanish letter with an example word.
+  // The 33 letters in alphabet order. "en" is the English sound (shown on the English page only);
+  // "es" is the closest Spanish letter with an example word (shown on the Spanish page only).
   // "word" is one common Russian word for the letter (for ъ and ь, a word that contains them, since they have no sound alone).
   var letters = [
     { upper: 'А', lower: 'а', en: 'a as in father', es: 'a (casa)', word: 'арбуз', meaning: { en: 'watermelon', es: 'sandía' } },
@@ -136,7 +135,7 @@
 
   var table = el('table', 'sched plain');
   var headRow = el('tr');
-  [text.letter, text.english, text.spanish, text.word].forEach(function (label) {
+  [text.letter, text.comparison, text.word].forEach(function (label) {
     var th = el('th', '', label);
     th.setAttribute('scope', 'col');
     headRow.appendChild(th);
@@ -151,8 +150,11 @@
     var name = el('td');
     name.appendChild(el('span', 'alpha__letter', letter.upper + ' ' + letter.lower));
     row.appendChild(name);
-    row.appendChild(el('td', '', letter.en));
-    row.appendChild(el('td', '', letter.es || text.noMatch));
+    if (language === 'es') {
+      row.appendChild(el('td', '', letter.es || text.noMatch));
+    } else {
+      row.appendChild(el('td', '', letter.en));
+    }
     row.appendChild(wordCell(letter));
     tbody.appendChild(row);
   });
