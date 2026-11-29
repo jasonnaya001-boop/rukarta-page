@@ -18,7 +18,8 @@
       baseTitle: 'Base verbs',
       baseText: 'Read the sentences for each verb in Rukarta. Three verb pairs a day (imperfective and perfective), no prefixes yet.',
       partNames: ['Part 1', 'Part 2'],
-      part: function (name, weeks) { return name + ' \u00b7 about ' + weeks + ' weeks'; },
+      week: function (n) { return 'Week ' + n; },
+      dayRange: function (first, last) { return 'Days ' + first + '\u2013' + last; },
       prefixTitle: 'Prefixes',
       review: 'Review',
       prefixText: function () {
@@ -43,7 +44,8 @@
       baseTitle: 'Verbos base',
       baseText: 'Lee las oraciones de cada verbo en Rukarta. Tres pares de verbos al d\u00eda (imperfectivo y perfectivo), sin prefijos todav\u00eda.',
       partNames: ['Parte 1', 'Parte 2'],
-      part: function (name, weeks) { return name + ' \u00b7 unas ' + weeks + ' semanas'; },
+      week: function (n) { return 'Semana ' + n; },
+      dayRange: function (first, last) { return 'D\u00edas ' + first + '\u2013' + last; },
       prefixTitle: 'Prefijos',
       review: 'Repaso',
       prefixText: function () {
@@ -214,41 +216,60 @@
     return { baseDays: baseDays, prefixDays: prefixDays, studyDays: baseDays.length + prefixDays.length };
   }
 
+  // The exam card for one part. While the exams are switched off (see exam.js) it is shown but is not a link.
+  function examCard(semester) {
+    var examsOpen = window.RUKARTA_EXAMS_ENABLED === true;
+    var exam = el(examsOpen ? 'a' : 'div', examsOpen ? 'cat cat--exam' : 'cat cat--exam cat--soon');
+    if (examsOpen) exam.href = '#exam-' + (semester + 1);
+    else exam.setAttribute('aria-disabled', 'true');
+    exam.appendChild(el('span', 'cat__name', text.examTitle(semester + 1)));
+    exam.appendChild(el('small', '', examsOpen ? text.examNote : text.examSoon));
+    return exam;
+  }
+
+  // One list of weeks across both parts. A category takes its study days plus its quiz day,
+  // and a week lists every category that has a day in it, so two can share a week.
   function renderCategories() {
     // Fewest base verbs first; the sort is stable, so equal sizes keep the app's order.
     var ordered = categories.slice().sort(function (a, b) {
       return a.verbs.length - b.verbs.length;
     });
+    var timeline = [];
+    var partEnds = [];
+    var day = 0;
     var start = 0;
-    SEMESTER_SIZES.forEach(function (size, semester) {
+    SEMESTER_SIZES.forEach(function (size) {
       var group = ordered.slice(start, start + size);
-      if (!group.length) return;
-      // A category's quiz day comes after its study days.
-      var days = group.reduce(function (sum, category) { return sum + plan(category).studyDays + 1; }, 0);
-      var weeks = Math.round(days / 7);
-      var block = el('div', 'semester');
-      block.appendChild(el('h3', 'semester__title', text.part(text.partNames[semester], weeks)));
-      var cards = el('div', 'cats');
       group.forEach(function (category, offset) {
-        var card = el('a', 'cat');
-        card.href = '#' + category.id;
-        card.appendChild(el('span', 'cat__num', String(start + offset + 1)));
-        card.appendChild(el('span', 'cat__name', category[language]));
-        card.appendChild(el('small', '', text.verbs(category.verbs.length)));
-        cards.appendChild(card);
+        var length = plan(category).studyDays + 1;
+        timeline.push({ category: category, number: start + offset + 1, first: day + 1, last: day + length });
+        day += length;
       });
-      block.appendChild(cards);
-      // While the exams are switched off (see exam.js) the card is shown but is not a link.
-      var examsOpen = window.RUKARTA_EXAMS_ENABLED === true;
-      var exam = el(examsOpen ? 'a' : 'div', examsOpen ? 'cat cat--exam' : 'cat cat--exam cat--soon');
-      if (examsOpen) exam.href = '#exam-' + (semester + 1);
-      else exam.setAttribute('aria-disabled', 'true');
-      exam.appendChild(el('span', 'cat__name', text.examTitle(semester + 1)));
-      exam.appendChild(el('small', '', examsOpen ? text.examNote : text.examSoon));
-      block.appendChild(exam);
-      grid.appendChild(block);
+      partEnds.push(day);
       start += group.length;
     });
+    var weekCount = Math.ceil(day / 7);
+    for (var week = 1; week <= weekCount; week++) {
+      var from = (week - 1) * 7 + 1;
+      var to = week * 7;
+      var section = el('div', 'semester');
+      section.appendChild(el('h3', 'semester__title', text.week(week)));
+      var cards = el('div', 'cats');
+      timeline.forEach(function (entry) {
+        if (entry.first > to || entry.last < from) return;
+        var card = el('a', 'cat');
+        card.href = '#' + entry.category.id;
+        card.appendChild(el('span', 'cat__num', String(entry.number)));
+        card.appendChild(el('span', 'cat__name', entry.category[language]));
+        card.appendChild(el('small', '', text.dayRange(entry.first, entry.last)));
+        cards.appendChild(card);
+      });
+      section.appendChild(cards);
+      partEnds.forEach(function (end, semester) {
+        if (end >= from && end <= to) section.appendChild(examCard(semester));
+      });
+      grid.appendChild(section);
+    }
   }
 
   function renderCategory(category) {
