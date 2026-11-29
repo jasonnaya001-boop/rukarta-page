@@ -19,14 +19,8 @@
       baseText: 'Read the sentences for each verb in Rukarta. Three verb pairs a day (imperfective and perfective), no prefixes yet.',
       partNames: ['Part 1', 'Part 2'],
       week: function (n) { return 'Week ' + n; },
-      learnBase: function (n) { return 'Base verbs: learn the imperfective and perfective of each verb, three pairs a day, over ' + n + (n === 1 ? ' day.' : ' days.'); },
-      learnPrefix: function (n) { return 'Prefixes: learn which prefixes each verb takes and how they change its meaning, over ' + n + (n === 1 ? ' day.' : ' days.'); },
-      learnQuiz: 'A quiz ends a category this week.',
-      learnExam: function (n) { return 'End of Part ' + n + ': the Rukarta Russian Verbs Exam.'; },
-      whatLearn: 'What you learn',
+      whatLearn: 'What you will learn',
       sentencesLabel: 'Sentences you will understand',
-      verbsLabel: 'Verbs',
-      moreVerbs: function (n) { return 'and ' + n + ' more'; },
       prefixTitle: 'Prefixes',
       review: 'Review',
       prefixText: function () {
@@ -52,14 +46,8 @@
       baseText: 'Lee las oraciones de cada verbo en Rukarta. Tres pares de verbos al d\u00eda (imperfectivo y perfectivo), sin prefijos todav\u00eda.',
       partNames: ['Parte 1', 'Parte 2'],
       week: function (n) { return 'Semana ' + n; },
-      learnBase: function (n) { return 'Verbos base: aprende el imperfectivo y el perfectivo de cada verbo, tres pares al d\u00eda, durante ' + n + (n === 1 ? ' d\u00eda.' : ' d\u00edas.'); },
-      learnPrefix: function (n) { return 'Prefijos: aprende qu\u00e9 prefijos admite cada verbo y c\u00f3mo cambian su significado, durante ' + n + (n === 1 ? ' d\u00eda.' : ' d\u00edas.'); },
-      learnQuiz: 'Esta semana termina una categor\u00eda con un examen.',
-      learnExam: function (n) { return 'Fin de la Parte ' + n + ': el Examen Rukarta de verbos rusos.'; },
-      whatLearn: 'Lo que aprendes',
+      whatLearn: 'Lo que aprender\u00e1s',
       sentencesLabel: 'Oraciones que entender\u00e1s',
-      verbsLabel: 'Verbos',
-      moreVerbs: function (n) { return 'y ' + n + ' m\u00e1s'; },
       prefixTitle: 'Prefijos',
       review: 'Repaso',
       prefixText: function () {
@@ -241,62 +229,22 @@
     return exam;
   }
 
-  // Short English glosses for the verb summaries, e.g. "to hide or conceal" -> "hide".
-  function shortGloss(text) {
-    var short = (text || '').replace(/^colloquially /, '').split(/,| or /)[0].replace(/^to /, '').trim();
-    return short.length > 22 ? short.slice(0, 22).trim() : short;
-  }
-
-  // The verbs one week covers: base verbs first, then prefixed verbs, each listed once.
-  function weekVerbs(weekDays) {
-    var hidden = (window.RUKARTA_WEEK_NOTES && window.RUKARTA_WEEK_NOTES.hiddenVerbs) || [];
-    var seen = {};
-    var list = [];
-    ['base', 'prefix'].forEach(function (kind) {
-      weekDays.forEach(function (item) {
-        if (item.kind !== kind) return;
-        item.verbs.forEach(function (verb) {
-          if (seen[verb.lemma] || hidden.indexOf(verb.lemma) !== -1) return;
-          seen[verb.lemma] = true;
-          list.push(verb);
-        });
-      });
-    });
-    return list;
-  }
-
-  // The "what you learn" note under a week heading.
-  function weekNote(weekDays, weekCategories, exams) {
+  // The "What you will learn" section under a week heading: one block per category in that week.
+  function weekNote(weekCategories) {
     var notes = (window.RUKARTA_WEEK_NOTES && window.RUKARTA_WEEK_NOTES.categories) || {};
-    var baseCount = weekDays.filter(function (item) { return item.kind === 'base'; }).length;
-    var prefixCount = weekDays.filter(function (item) { return item.kind === 'prefix'; }).length;
-    var quiz = weekDays.some(function (item) { return item.kind === 'quiz'; });
-    var learn = el('dd');
-    var lines = [];
-    if (baseCount) lines.push(text.learnBase(baseCount));
-    if (prefixCount) lines.push(text.learnPrefix(prefixCount));
-    if (quiz) lines.push(text.learnQuiz);
-    exams.forEach(function (n) { lines.push(text.learnExam(n)); });
-    lines.forEach(function (line) { learn.appendChild(el('p', '', line)); });
+    var wrap = el('section', 'week-note');
+    wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
     weekCategories.forEach(function (category) {
-      var note = notes[category.id] && notes[category.id][language];
-      if (note) learn.appendChild(el('p', 'week-note__focus', category[language] + ': ' + note.focus));
-    });
-    var sentences = el('dd');
-    weekCategories.forEach(function (category) {
-      var note = notes[category.id] && notes[category.id][language];
-      if (note) sentences.appendChild(el('p', '', note.sentences));
-    });
-    var verbs = weekVerbs(weekDays);
-    var shown = verbs.slice(0, 6).map(function (verb) { return verb.lemma + ' (' + shortGloss(verb.gloss) + ')'; });
-    var more = verbs.length - shown.length;
-    var verbList = el('dd', '', shown.join(', ') + (more > 0 ? ', ' + text.moreVerbs(more) : ''));
-    var wrap = el('dl', 'syllabus week-note');
-    [[text.whatLearn, learn], [text.sentencesLabel, sentences], [text.verbsLabel, verbList]].forEach(function (pair) {
-      var row = el('div');
-      row.appendChild(el('dt', '', pair[0]));
-      row.appendChild(pair[1]);
-      wrap.appendChild(row);
+      var note = notes[category.id];
+      if (!note) return;
+      var block = el('div', 'week-note__cat');
+      block.appendChild(el('h4', 'week-note__name', category[language]));
+      block.appendChild(el('p', 'week-note__useful', note[language].useful));
+      block.appendChild(el('p', 'week-note__label', text.sentencesLabel));
+      var list = el('ul', 'week-note__sentences');
+      note.sentences.forEach(function (sentence) { list.appendChild(el('li', '', sentence)); });
+      block.appendChild(list);
+      wrap.appendChild(block);
     });
     return wrap;
   }
@@ -309,24 +257,14 @@
       return a.verbs.length - b.verbs.length;
     });
     var timeline = [];
-    var dayItems = [];
     var partEnds = [];
     var day = 0;
     var start = 0;
     SEMESTER_SIZES.forEach(function (size) {
       var group = ordered.slice(start, start + size);
       group.forEach(function (category, offset) {
-        var p = plan(category);
-        var length = p.studyDays + 1;
-        var first = day + 1;
-        timeline.push({ category: category, number: start + offset + 1, first: first, last: day + length });
-        p.baseDays.forEach(function (verbs, i) {
-          dayItems.push({ day: first + i, kind: 'base', verbs: verbs.map(function (item) { return item.verb; }) });
-        });
-        p.prefixDays.forEach(function (items, i) {
-          dayItems.push({ day: first + p.baseDays.length + i, kind: 'prefix', verbs: items.map(function (item) { return item.verb; }) });
-        });
-        dayItems.push({ day: first + p.studyDays, kind: 'quiz' });
+        var length = plan(category).studyDays + 1;
+        timeline.push({ category: category, number: start + offset + 1, first: day + 1, last: day + length });
         day += length;
       });
       partEnds.push(day);
@@ -338,13 +276,8 @@
       var to = week * 7;
       var section = el('div', 'semester');
       section.appendChild(el('h3', 'semester__title', text.week(week)));
-      var weekDays = dayItems.filter(function (item) { return item.day >= from && item.day <= to; });
       var weekCategories = timeline.filter(function (entry) { return !(entry.first > to || entry.last < from); });
-      var exams = [];
-      partEnds.forEach(function (end, semester) {
-        if (end >= from && end <= to) exams.push(semester + 1);
-      });
-      section.appendChild(weekNote(weekDays, weekCategories.map(function (entry) { return entry.category; }), exams));
+      section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; })));
       var cards = el('div', 'cats');
       weekCategories.forEach(function (entry) {
         var card = el('a', 'cat');
@@ -354,7 +287,9 @@
         cards.appendChild(card);
       });
       section.appendChild(cards);
-      exams.forEach(function (n) { section.appendChild(examCard(n - 1)); });
+      partEnds.forEach(function (end, semester) {
+        if (end >= from && end <= to) section.appendChild(examCard(semester));
+      });
       grid.appendChild(section);
     }
   }

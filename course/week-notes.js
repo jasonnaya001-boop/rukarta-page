@@ -1,56 +1,66 @@
-// What each category teaches, and the kind of sentences it prepares you for.
-// course.js shows this under every week that has a day from the category.
-// Verbs are listed from course-data.js; hiddenVerbs are left out of the summaries on purpose.
+// "What you will learn" for each category: why its words are useful, and the kind of sentences
+// you will understand. course.js shows this under every week that has a day from the category.
 window.RUKARTA_WEEK_NOTES = {
-  hiddenVerbs: ['насиловать', 'трахать'],
   categories: {
     placing: {
-      en: { focus: 'Putting, holding, keeping and hiding things: класть, ставить, держать, прятать.', sentences: 'Он поставил чашку на стол. (He put the cup on the table.) Я держу ключи в руке. (I hold the keys in my hand.)' },
-      es: { focus: 'Poner, sostener, guardar y esconder cosas: класть, ставить, держать, прятать.', sentences: 'Он поставил чашку на стол. (Puso la taza sobre la mesa.) Я держу ключи в руке. (Sostengo las llaves en la mano.)' }
+      en: { useful: 'Almost every day you need to say where something is, where you put it, or what you keep or hide. These verbs cover that, and each has a perfective partner, so you can say exactly what happened.' },
+      es: { useful: 'Casi todos los d\u00edas necesitas decir d\u00f3nde est\u00e1 algo, d\u00f3nde lo pusiste o qu\u00e9 guardas u ocultas. Estos verbos lo cubren, y cada uno tiene una pareja perfectiva, para que digas exactamente qu\u00e9 pas\u00f3.' },
+      sentences: ['Он поставил чашку на стол.', 'Я держу ключи в руке.', 'Она спрятала письмо в ящик.']
     },
     senses: {
-      en: { focus: 'Seeing, hearing, feeling and searching: видеть, слышать, смотреть, искать, чувствовать.', sentences: 'Я слышу музыку. (I hear music.) Мне кажется, что он прав. (It seems to me that he is right.)' },
-      es: { focus: 'Ver, oír, sentir y buscar: видеть, слышать, смотреть, искать, чувствовать.', sentences: 'Я слышу музыку. (Oigo música.) Мне кажется, что он прав. (Me parece que tiene razón.)' }
+      en: { useful: 'Describing what you see, hear and feel is the basis of everyday talk. These verbs let you tell what is happening around you and what you notice.' },
+      es: { useful: 'Describir lo que ves, oyes y sientes es la base de la conversaci\u00f3n diaria. Estos verbos te permiten contar lo que pasa a tu alrededor y lo que notas.' },
+      sentences: ['Я слышу музыку.', 'Мне кажется, что он прав.', 'Ты видел этот фильм?']
     },
     transfer: {
-      en: { focus: 'Giving, taking, buying, paying and losing: давать, брать, покупать, платить, терять.', sentences: 'Я покупаю хлеб. (I buy bread.) Она дала мне книгу. (She gave me a book.)' },
-      es: { focus: 'Dar, tomar, comprar, pagar y perder: давать, брать, покупать, платить, терять.', sentences: 'Я покупаю хлеб. (Compro pan.) Она дала мне книгу. (Ella me dio un libro.)' }
+      en: { useful: 'Shopping, paying, lending and giving things come up in almost every situation. These verbs let you talk about who gave what, who paid and what was lost.' },
+      es: { useful: 'Comprar, pagar, prestar y dar cosas aparecen en casi cualquier situaci\u00f3n. Estos verbos te permiten hablar de qui\u00e9n dio qu\u00e9, qui\u00e9n pag\u00f3 y qu\u00e9 se perdi\u00f3.' },
+      sentences: ['Я покупаю хлеб в магазине.', 'Она дала мне книгу.', 'Он платит за обед.']
     },
     being: {
-      en: { focus: 'Being, having, ability, waiting and cost: быть, жить, ждать, мочь, уметь, стоить.', sentences: 'Я умею плавать. (I can swim.) Этот телефон стоит пятьдесят долларов. (This phone costs fifty dollars.)' },
-      es: { focus: 'Ser, vivir, esperar, poder y costar: быть, жить, ждать, мочь, уметь, стоить.', sentences: 'Я умею плавать. (Sé nadar.) Этот телефон стоит пятьдесят долларов. (Este teléfono cuesta cincuenta dólares.)' }
+      en: { useful: 'These verbs talk about what something is, what you can do, what you are waiting for and what things cost. You use them to describe people, abilities and prices.' },
+      es: { useful: 'Estos verbos hablan de lo que algo es, de lo que puedes hacer, de lo que esperas y de lo que cuestan las cosas. Sirven para describir personas, habilidades y precios.' },
+      sentences: ['Я умею плавать.', 'Этот телефон стоит пятьдесят долларов.', 'Он может прийти завтра.']
     },
     change: {
-      en: { focus: 'Starting, ending and change: начинать, кончать, становиться, менять, улучшать, расти.', sentences: 'Мы начинаем урок в девять. (We start the lesson at nine.) Цены растут. (Prices are rising.)' },
-      es: { focus: 'Empezar, terminar y cambiar: начинать, кончать, становиться, менять, улучшать, расти.', sentences: 'Мы начинаем урок в девять. (Empezamos la clase a las nueve.) Цены растут. (Los precios suben.)' }
+      en: { useful: 'Plans, news and daily life are full of things that start, stop or change. These verbs help you describe how events begin and end and how things grow or get better.' },
+      es: { useful: 'Los planes, las noticias y la vida diaria est\u00e1n llenos de cosas que empiezan, terminan o cambian. Estos verbos te ayudan a describir c\u00f3mo empiezan y terminan los hechos y c\u00f3mo las cosas crecen o mejoran.' },
+      sentences: ['Мы начинаем урок в девять.', 'Цены растут.', 'Дождь прекратился.']
     },
     body: {
-      en: { focus: 'Eating, drinking, sleeping, health and the body: есть, пить, спать, болеть, рождаться, улыбаться.', sentences: 'Я пью чай утром. (I drink tea in the morning.) Ребёнок спит. (The child is sleeping.)' },
-      es: { focus: 'Comer, beber, dormir, la salud y el cuerpo: есть, пить, спать, болеть, рождаться, улыбаться.', sentences: 'Я пью чай утром. (Bebo té por la mañana.) Ребёнок спит. (El niño duerme.)' }
+      en: { useful: 'Eating, sleeping, feeling ill and looking after yourself are everyday topics. These verbs let you talk about your day and your health.' },
+      es: { useful: 'Comer, dormir, sentirse mal y cuidarse son temas cotidianos. Estos verbos te permiten hablar de tu d\u00eda y de tu salud.' },
+      sentences: ['Я пью чай утром.', 'Ребёнок спит.', 'Мы ужинаем в восемь.']
     },
     mind: {
-      en: { focus: 'Thinking, knowing, believing, remembering and deciding: думать, знать, понимать, помнить, решать, верить.', sentences: 'Я думаю, что это правильно. (I think that is right.) Я не помню его имя. (I don\'t remember his name.)' },
-      es: { focus: 'Pensar, saber, creer, recordar y decidir: думать, знать, понимать, помнить, решать, верить.', sentences: 'Я думаю, что это правильно. (Creo que eso es correcto.) Я не помню его имя. (No recuerdo su nombre.)' }
+      en: { useful: 'Thinking, knowing, deciding and remembering are how you share opinions and reason about things. These verbs let you say what you believe, understand or remember.' },
+      es: { useful: 'Pensar, saber, decidir y recordar es como compartes opiniones y razonas sobre las cosas. Estos verbos te permiten decir lo que crees, entiendes o recuerdas.' },
+      sentences: ['Я думаю, что это правильно.', 'Я не помню его имя.', 'Она понимает по-французски.']
     },
     motion: {
-      en: { focus: 'Verbs of motion: идти, ехать, бежать, лететь, плавать, нести, везти, тащить. Some go in one direction and some in many.', sentences: 'Я иду домой. (I am walking home.) Мы едем в Москву. (We are driving to Moscow.)' },
-      es: { focus: 'Verbos de movimiento: идти, ехать, бежать, лететь, плавать, нести, везти, тащить. Algunos van en una dirección y otros en varias.', sentences: 'Я иду домой. (Voy caminando a casa.) Мы едем в Москву. (Vamos en coche a Moscú.)' }
+      en: { useful: 'Getting around, travelling and going places are part of every day. These verbs help you say where you are going and how. Some describe one trip in one direction, others describe going back and forth.' },
+      es: { useful: 'Moverse, viajar e ir a lugares es parte de cada d\u00eda. Estos verbos te ayudan a decir ad\u00f3nde vas y c\u00f3mo. Algunos describen un solo viaje en una direcci\u00f3n, otros describen ir y volver.' },
+      sentences: ['Я иду домой.', 'Мы едем в Москву.', 'Дети катаются на санках.']
     },
     making: {
-      en: { focus: 'Making, working and playing: делать, работать, готовить, играть, строить, рисовать, создавать.', sentences: 'Я готовлю ужин. (I cook dinner.) Дети играют во дворе. (The children play in the yard.)' },
-      es: { focus: 'Hacer, trabajar y jugar: делать, работать, готовить, играть, строить, рисовать, создавать.', sentences: 'Я готовлю ужин. (Preparo la cena.) Дети играют во дворе. (Los niños juegan en el patio.)' }
+      en: { useful: 'Work, hobbies, cooking and making things are common topics. These verbs let you talk about what you do, what you make and what you enjoy.' },
+      es: { useful: 'El trabajo, los pasatiempos, la cocina y hacer cosas son temas comunes. Estos verbos te permiten hablar de lo que haces, lo que creas y lo que disfrutas.' },
+      sentences: ['Я готовлю ужин.', 'Дети играют во дворе.', 'Она работает в больнице.']
     },
     feelings: {
-      en: { focus: 'Emotions and wants: любить, нравиться, хотеть, бояться, радоваться, злиться, скучать, удивлять.', sentences: 'Я люблю музыку. (I love music.) Мне нравится этот фильм. (I like this film.) Я хочу спать. (I want to sleep.)' },
-      es: { focus: 'Emociones y deseos: любить, нравиться, хотеть, бояться, радоваться, злиться, скучать, удивлять.', sentences: 'Я люблю музыку. (Me encanta la música.) Мне нравится этот фильм. (Me gusta esta película.) Я хочу спать. (Quiero dormir.)' }
+      en: { useful: 'Saying what you like, want, fear or feel is essential to speaking naturally. These verbs help you express your feelings and wishes to other people.' },
+      es: { useful: 'Decir lo que te gusta, lo que quieres, lo que temes o lo que sientes es esencial para hablar con naturalidad. Estos verbos te ayudan a expresar tus sentimientos y deseos.' },
+      sentences: ['Я люблю музыку.', 'Мне нравится этот фильм.', 'Он боится собак.']
     },
     speech: {
-      en: { focus: 'Talking, asking, promising and calling: говорить, звонить, обещать, просить, спорить, благодарить, советовать.', sentences: 'Я говорю по-русски. (I speak Russian.) Она позвонила маме. (She called her mum.)' },
-      es: { focus: 'Hablar, preguntar, prometer y llamar: говорить, звонить, обещать, просить, спорить, благодарить, советовать.', sentences: 'Я говорю по-русски. (Hablo ruso.) Она позвонила маме. (Ella llamó a su mamá.)' }
+      en: { useful: 'Talking to people is the core of a language. These verbs cover asking, promising, calling, thanking and arguing, which you need to start and keep a conversation.' },
+      es: { useful: 'Hablar con la gente es el n\u00facleo de un idioma. Estos verbos cubren pedir, prometer, llamar, agradecer y discutir, lo que necesitas para empezar y mantener una conversaci\u00f3n.' },
+      sentences: ['Я говорю по-русски.', 'Она позвонила маме.', 'Я благодарю тебя.']
     },
     force: {
-      en: { focus: 'Physical actions on things: ломать, бить, мыть, ловить, закрывать, бросать, тянуть, толкать.', sentences: 'Я мою посуду. (I wash the dishes.) Закрой окно. (Close the window.)' },
-      es: { focus: 'Acciones físicas sobre las cosas: ломать, бить, мыть, ловить, закрывать, бросать, тянуть, толкать.', sentences: 'Я мою посуду. (Lavo los platos.) Закрой окно. (Cierra la ventana.)' }
+      en: { useful: 'Handling objects, cleaning, opening and closing are everyday actions. These verbs describe what you do with things and what happens to them.' },
+      es: { useful: 'Manipular objetos, limpiar, abrir y cerrar son acciones cotidianas. Estos verbos describen lo que haces con las cosas y lo que les pasa.' },
+      sentences: ['Я мою посуду.', 'Закрой окно.', 'Она ловит мяч.']
     }
   }
 };
