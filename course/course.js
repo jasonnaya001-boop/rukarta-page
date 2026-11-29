@@ -285,7 +285,10 @@
       var from = (week - 1) * 7 + 1;
       var to = week * 7;
       var section = el('div', 'semester');
-      section.appendChild(el('h3', 'semester__title', text.week(week)));
+      // The week's title and its category buttons share one row, so the buttons sit beside the week they start in.
+      var head = el('div', 'week-head');
+      head.appendChild(el('h3', 'semester__title', text.week(week)));
+      section.appendChild(head);
       var weekCategories = timeline.filter(function (entry) { return !(entry.first > to || entry.last < from); });
       section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; }), described));
       var cards = el('div', 'cats');
@@ -298,7 +301,7 @@
         card.appendChild(el('span', 'cat__name', entry.category[language]));
         cards.appendChild(card);
       });
-      section.appendChild(cards);
+      head.appendChild(cards);
       partEnds.forEach(function (end, semester) {
         if (end >= from && end <= to) section.appendChild(examCard(semester));
       });
