@@ -76,11 +76,11 @@
     'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'ye', 'ё': 'yo', 'ж': 'zh', 'з': 'z',
     'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r',
     'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch',
-    'ы': 'y', 'э': 'e', 'ю': 'yu', 'я': 'ya'
+    'ы': 'y', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'ь': ''
   };
 
   function clipUrl(syllable) {
-    var name = syllable.split('').map(function (c) { return LATIN[c] || c; }).join('');
+    var name = syllable.split('').map(function (c) { return c in LATIN ? LATIN[c] : c; }).join('');
     return '/course/week-0/audio/' + name + '.mp3';
   }
 
@@ -163,4 +163,9 @@
   });
   table.appendChild(tbody);
   root.appendChild(table);
+
+  // Word buttons in the grammar text (for example the hard and soft verb pairs). Each plays its own clip.
+  document.querySelectorAll('[data-say]').forEach(function (button) {
+    button.addEventListener('click', function () { speak(button.getAttribute('data-say')); });
+  });
 })();
