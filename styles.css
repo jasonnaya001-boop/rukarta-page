@@ -219,6 +219,7 @@ article.course-page { padding: 56px var(--pad) 96px; }
 /* Subtitles inside an article get space above and below, so the text under them does not touch. */
 article.course-page h3 { margin: 48px 0 14px; }
 article.course-page h4 { margin: 32px 0 12px; }
+article.course-page .course-summary { margin: 48px 0 40px; }
 article.course-page .course-summary h3 { margin: 0 0 10px; }
 
 /* The syllabus: what the course is and what to expect. */
