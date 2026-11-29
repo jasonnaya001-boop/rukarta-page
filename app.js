@@ -306,21 +306,19 @@
 
 })();
 
-/* Hero stage: on screens under 1180px the course, app and TikTok sit in a swipeable carousel.
+/* Hero stage: the course, app and TikTok sit in one swipeable carousel.
    It advances by itself until the visitor touches it, and never moves for people who prefer reduced motion. */
 (function () {
   var stage = document.querySelector('[data-stage]');
   if (!stage) return;
   var track = stage.querySelector('[data-track]');
   var tabs = Array.prototype.slice.call(stage.querySelectorAll('[data-go]'));
-  var wide = window.matchMedia('(min-width: 1180px)');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var current = 0, timer = null, stopped = false;
 
   var slides = Array.prototype.slice.call(stage.querySelectorAll('.stage__slide'));
   // The track keeps the height of its tallest slide, so the page below never jumps when the slide changes.
   function fit() {
-    if (wide.matches) { track.style.height = ''; return; }
     var tallest = 0;
     slides.forEach(function (slide) { tallest = Math.max(tallest, slide.offsetHeight); });
     track.style.height = (tallest + 28) + 'px';
@@ -345,9 +343,9 @@
     if (timer) { clearInterval(timer); timer = null; }
   }
   function start() {
-    if (stopped || timer || calm.matches || wide.matches) return;
+    if (stopped || timer || calm.matches) return;
     timer = setInterval(function () {
-      if (wide.matches || document.hidden || !visible) return;
+      if (document.hidden || !visible) return;
       show((current + 1) % tabs.length);
     }, 8000);
   }
