@@ -271,7 +271,16 @@
     wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
     [note].concat(note.parts).forEach(function (part) {
       var block = el('div', 'week-note__cat');
-      block.appendChild(el('h4', 'week-note__name', part.name));
+      var title = el('h4', 'week-note__name');
+      if (part === note) {
+        // The week's own page: its name links to it.
+        var link = el('a', '', part.name);
+        link.href = note.link;
+        title.appendChild(link);
+      } else {
+        title.textContent = part.name;
+      }
+      block.appendChild(title);
       block.appendChild(el('p', 'week-note__useful', part.useful));
       wrap.appendChild(block);
     });
