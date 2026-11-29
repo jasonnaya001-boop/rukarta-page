@@ -19,7 +19,6 @@
       baseText: 'Read the sentences for each verb in Rukarta. Three verb pairs a day (imperfective and perfective), no prefixes yet.',
       partNames: ['Part 1', 'Part 2'],
       week: function (n) { return 'Week ' + n; },
-      dayRange: function (first, last) { return 'Days ' + first + '\u2013' + last; },
       prefixTitle: 'Prefixes',
       review: 'Review',
       prefixText: function () {
@@ -45,7 +44,6 @@
       baseText: 'Lee las oraciones de cada verbo en Rukarta. Tres pares de verbos al d\u00eda (imperfectivo y perfectivo), sin prefijos todav\u00eda.',
       partNames: ['Parte 1', 'Parte 2'],
       week: function (n) { return 'Semana ' + n; },
-      dayRange: function (first, last) { return 'D\u00edas ' + first + '\u2013' + last; },
       prefixTitle: 'Prefijos',
       review: 'Repaso',
       prefixText: function () {
@@ -261,7 +259,6 @@
         card.href = '#' + entry.category.id;
         card.appendChild(el('span', 'cat__num', String(entry.number)));
         card.appendChild(el('span', 'cat__name', entry.category[language]));
-        card.appendChild(el('small', '', text.dayRange(entry.first, entry.last)));
         cards.appendChild(card);
       });
       section.appendChild(cards);
