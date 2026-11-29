@@ -180,7 +180,6 @@ h2 { font-size: clamp(30px, 3.8vw, 46px); }
   .tiktok__grid { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; }
 }
 /* The line above the headline. */
-.eyebrow { margin-bottom: 18px; font: 700 13px/1.5 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
 .pro { max-width: var(--wrap); margin: 0 auto; border-top: 1px solid var(--line); }
 .pro h2 { margin-bottom: 28px; }
 .pro__body { max-width: 74ch; display: grid; gap: 18px; }
@@ -380,31 +379,23 @@ footer a:hover { color: var(--ink); }
 .say::before { content: "\25B6"; margin-right: 8px; font-size: 10px; color: var(--mint); }
 .say:hover, .say:focus-visible { box-shadow: inset 0 0 0 1px var(--mint); background: rgba(127, 224, 181, 0.05); }
 
-/* ---------- Hero: course, app and TikTok side by side on the first screen ---------- */
-.stage-label { margin-bottom: 14px; font: 700 12px/1.4 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
-.course-card { display: block; max-width: 440px; margin-top: 28px; padding: 20px 22px 18px; border-radius: 18px; background: linear-gradient(160deg, rgba(127, 224, 181, 0.12), rgba(127, 224, 181, 0.03)); box-shadow: inset 0 0 0 1px rgba(127, 224, 181, 0.35); color: var(--ink); text-decoration: none; transition: box-shadow .15s ease, transform .15s ease; }
-.course-card:hover { box-shadow: inset 0 0 0 1px var(--mint); transform: translateY(-2px); }
-.course-card .stage-label { display: block; margin-bottom: 8px; }
-.course-card strong { display: block; font: 700 19px/1.3 var(--text); }
-.course-card ul { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: var(--muted); }
-.course-card li b { margin-right: 6px; font-weight: 700; color: var(--ink); }
-.course-card__go { display: inline-block; margin-top: 14px; font: 700 15px var(--text); color: var(--mint); }
-.course-card__go::after { content: " \2192"; }
-
+/* ---------- Hero: one carousel with the course, the app and TikTok ---------- */
 .hero-tt { display: grid; justify-items: center; }
 .hero-tt__frame { width: 325px; max-width: 100%; aspect-ratio: 325 / 578; overflow: hidden; border-radius: 20px; background: #020d09; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px #1d4a3b; }
 .hero-tt__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.hero-tt__link { display: grid; margin-top: 14px; text-align: center; font: 700 15px var(--text); color: var(--ink); text-decoration: none; }
-.hero-tt__link small { margin-top: 2px; font: 400 13px var(--text); color: var(--muted); }
-.hero-tt__link:hover { color: var(--mint); }
+.hero__cta--center { justify-content: center; margin-top: 28px; }
 
 /* Hero stage: the headline and course, the app and TikTok, in one swipeable carousel at every screen size. */
 .hero { grid-template-columns: minmax(0, 1fr); }
 .hero-stage { width: 100%; max-width: 600px; margin: 0 auto; }
-.stage__tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.stage__tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
 .stage__tab { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); font: 600 14px var(--text); color: var(--muted); cursor: pointer; transition: background .15s ease, color .15s ease; }
 .stage__tab[aria-current="true"] { background: var(--mint); color: var(--ground); box-shadow: none; }
-.stage__track { position: relative; display: flex; align-items: center; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 28px; }
+.stage__track { position: relative; display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 28px; }
 .stage__track::-webkit-scrollbar { display: none; }
 .stage__slide { flex: 0 0 100%; min-width: 0; display: grid; justify-items: center; scroll-snap-align: center; }
 .stage__slide--copy { justify-items: stretch; }
+/* Phones and tablets: the tabs and the slide start near the top, so the phone mockup sits high on the screen. */
+@media (max-width: 1179px) {
+  .hero { padding-top: 12px; }
+}
