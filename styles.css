@@ -345,3 +345,11 @@ footer a:hover { color: var(--ink); }
 .sched tfoot th, .sched tfoot td { font-weight: 600; }
 .sched tfoot tr:last-child td { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
 @media (max-width: 600px) { .sched { font-size: 15px; } .sched th, .sched td { padding-right: 10px; } }
+/* The "what you learn" note under each week heading on the course page. */
+.week-note { margin: 6px 0 18px; max-width: 72ch; }
+.week-note > div { padding: 12px 0; }
+.week-note dt { padding-top: 2px; }
+.week-note dd { font-size: 16px; }
+.week-note dd p { margin: 0 0 6px; }
+.week-note dd p:last-child { margin-bottom: 0; }
+.week-note__focus { color: var(--muted); font-size: 15px; }
