@@ -9,10 +9,6 @@
   var text = {
     en: {
       verbs: function (n) { return n + ' base verbs'; },
-      summary: function (verbs, combos) {
-        return verbs + ' base verbs and ' + combos + ' prefix combinations.';
-      },
-      days: function (n) { return n + (n === 1 ? ' day' : ' days') + ' of study, then the quiz.'; },
       day: function (n) { return 'Day ' + n; },
       prefixes: function (n) { return n + (n === 1 ? ' prefix' : ' prefixes'); },
       imperfective: 'Imperfective',
@@ -38,10 +34,6 @@
     },
     es: {
       verbs: function (n) { return n + ' verbos base'; },
-      summary: function (verbs, combos) {
-        return verbs + ' verbos base y ' + combos + ' combinaciones de prefijos.';
-      },
-      days: function (n) { return n + (n === 1 ? ' d\u00eda' : ' d\u00edas') + ' de estudio y luego el examen.'; },
       day: function (n) { return 'D\u00eda ' + n; },
       prefixes: function (n) { return n + (n === 1 ? ' prefijo' : ' prefijos'); },
       imperfective: 'Imperfectivo',
@@ -71,7 +63,6 @@
   var view = document.querySelector('[data-course-cat]');
   var grid = document.querySelector('[data-role="cats"]');
   var heading = document.querySelector('[data-role="cat-title"]');
-  var summary = document.querySelector('[data-role="cat-summary"]');
   var schedule = document.querySelector('[data-role="schedule"]');
   if (!home || !view || !grid || !schedule) return;
 
@@ -261,18 +252,12 @@
   }
 
   function renderCategory(category) {
-    var verbs = category.verbs;
-    var combos = verbs.reduce(function (sum, verb) { return sum + verb.prefixes; }, 0);
     var days = plan(category);
     var baseDays = days.baseDays;
     var prefixDays = days.prefixDays;
     var studyDays = days.studyDays;
     var quizDay = studyDays + 1;
     heading.textContent = category[language];
-    summary.textContent = '';
-    summary.appendChild(el('span', '', text.summary(verbs.length, combos)));
-    summary.appendChild(el('br'));
-    summary.appendChild(el('strong', '', text.days(studyDays)));
     schedule.textContent = '';
     schedule.appendChild(stage(text.baseTitle, text.baseText, baseDays, 1, false));
     schedule.appendChild(stage(text.prefixTitle, text.prefixText(), prefixDays, baseDays.length + 1, true));
