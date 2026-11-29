@@ -290,6 +290,8 @@
       section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; }), described));
       var cards = el('div', 'cats');
       weekCategories.forEach(function (entry) {
+        // Each category has one button: the week it starts. Later weeks only name it.
+        if (entry.first < from || entry.first > to) return;
         var card = el('a', 'cat');
         card.href = '#' + entry.category.id;
         card.appendChild(el('span', 'cat__num', String(entry.number)));
