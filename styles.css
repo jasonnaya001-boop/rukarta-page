@@ -1,4 +1,4 @@
-/* Rukarta landing page.
+﻿/* Rukarta landing page.
    Colours and type are Rukarta's own: deep spruce ground, a paper-white flashcard,
    mint for actions, purple and orange only to mark imperfective and perfective. */
 
@@ -384,18 +384,13 @@ footer a:hover { color: var(--ink); }
 .hero-tt__frame { width: 325px; max-width: 100%; aspect-ratio: 325 / 578; overflow: hidden; border-radius: 20px; background: #020d09; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px #1d4a3b; }
 .hero-tt__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .hero__cta--center { justify-content: center; margin-top: 28px; }
-
-/* Hero stage: the headline and course, the app and TikTok, in one swipeable carousel at every screen size. */
-.hero { grid-template-columns: minmax(0, 1fr); }
+/* ---------- Hero: the app first, then the course, then TikTok, stacked in one column ---------- */
+.hero { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
 .hero-stage { width: 100%; max-width: 600px; margin: 0 auto; }
-.stage__tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
-.stage__tab { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); font: 600 14px var(--text); color: var(--muted); cursor: pointer; transition: background .15s ease, color .15s ease; }
-.stage__tab[aria-current="true"] { background: var(--mint); color: var(--ground); box-shadow: none; }
-.stage__track { position: relative; display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 28px; }
-.stage__track::-webkit-scrollbar { display: none; }
-.stage__slide { flex: 0 0 100%; min-width: 0; display: grid; justify-items: center; scroll-snap-align: center; }
+.hero-connect { margin: 0 0 16px; text-align: center; font: 700 13px/1.5 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
+.stage__track { display: flex; flex-direction: column; align-items: center; gap: 64px; }
+.stage__slide { width: 100%; display: grid; justify-items: center; }
 .stage__slide--copy { justify-items: stretch; }
-/* Phones and tablets: the tabs and the slide start near the top, so the phone mockup sits high on the screen. */
-@media (max-width: 1179px) {
-  .hero { padding-top: 12px; }
-}
+.stage__slide:nth-child(1) { order: 2; }
+.stage__slide:nth-child(2) { order: 1; }
+.stage__slide:nth-child(3) { order: 3; }
