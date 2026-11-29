@@ -326,3 +326,22 @@ footer a:hover { color: var(--ink); }
 .exam-good dd { color: var(--mint); font-weight: 600; }
 .exam-note { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
 @media (max-width: 600px) { .exam-review dl > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* The syllabus page: goals list and the day-by-day schedule tables. */
+.pick + .syllabus { margin-top: 20px; }
+.course-page .goals { margin: 16px 0 0; padding-left: 22px; max-width: 64ch; list-style: disc; }
+.course-page .goals li { margin-bottom: 10px; padding-left: 4px; font-size: 17px; }
+.course-page .goals li::marker { color: var(--mint); }
+.course-page > p a { color: var(--mint); text-underline-offset: 3px; }
+.sched-wrap { margin-top: 28px; overflow-x: auto; }
+.sched { width: 100%; min-width: 480px; max-width: 72ch; table-layout: fixed; border-collapse: collapse; font-size: 16px; }
+.sched th:nth-child(n+2), .sched td:nth-child(n+2) { width: 19%; }
+.sched caption { padding-bottom: 12px; text-align: left; font: 700 20px/1.3 var(--display); color: var(--mint); letter-spacing: -0.01em; }
+.sched th, .sched td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.sched th:first-child, .sched td:first-child { text-align: left; }
+.sched thead th { border-top: 0; padding-top: 0; font: 700 12px/1.4 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); vertical-align: bottom; }
+.sched tbody td:first-child a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.sched tbody td:first-child a:hover { text-decoration-color: var(--mint); }
+.sched tfoot th, .sched tfoot td { font-weight: 600; }
+.sched tfoot tr:last-child td { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
+@media (max-width: 600px) { .sched { font-size: 15px; } .sched th, .sched td { padding-right: 10px; } }
