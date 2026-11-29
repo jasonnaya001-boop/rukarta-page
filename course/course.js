@@ -263,19 +263,24 @@
     var section = el('div', 'semester');
     var head = el('div', 'week-head');
     head.appendChild(el('h3', 'semester__title', text.week(0)));
-    section.appendChild(head);
     var notes = window.RUKARTA_WEEK_NOTES && window.RUKARTA_WEEK_NOTES.week0;
     var note = notes && notes[language];
+    // A button like a category's, linking to the Week 0 page.
+    var cards = el('div', 'cats');
+    if (note) {
+      var card = el('a', 'cat');
+      card.href = note.link;
+      card.appendChild(el('span', 'cat__num', '0'));
+      card.appendChild(el('span', 'cat__name', note.name));
+      cards.appendChild(card);
+    }
+    head.appendChild(cards);
+    section.appendChild(head);
     if (!note) return section;
     var wrap = el('section', 'week-note');
     wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
     var block = el('div', 'week-note__cat');
-    var title = el('h4', 'week-note__name');
-    // The name links to the week's own page.
-    var link = el('a', '', note.name);
-    link.href = note.link;
-    title.appendChild(link);
-    block.appendChild(title);
+    block.appendChild(el('h4', 'week-note__name', note.name));
     block.appendChild(el('p', 'week-note__useful', note.useful));
     wrap.appendChild(block);
     section.appendChild(wrap);
