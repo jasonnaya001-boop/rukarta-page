@@ -258,6 +258,27 @@
     return wrap;
   }
 
+  // Week 0: the alphabet and grammar before Week 1. It is not part of the schedule, so it has no category buttons.
+  function week0Section() {
+    var section = el('div', 'semester');
+    var head = el('div', 'week-head');
+    head.appendChild(el('h3', 'semester__title', text.week(0)));
+    section.appendChild(head);
+    var notes = window.RUKARTA_WEEK_NOTES && window.RUKARTA_WEEK_NOTES.week0;
+    var note = notes && notes[language];
+    if (!note) return section;
+    var wrap = el('section', 'week-note');
+    wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
+    [note].concat(note.parts).forEach(function (part) {
+      var block = el('div', 'week-note__cat');
+      block.appendChild(el('h4', 'week-note__name', part.name));
+      block.appendChild(el('p', 'week-note__useful', part.useful));
+      wrap.appendChild(block);
+    });
+    section.appendChild(wrap);
+    return section;
+  }
+
   // One list of weeks across both parts. A category takes its study days plus its quiz day,
   // and a week lists every category that has a day in it, so two can share a week.
   function renderCategories() {
@@ -281,6 +302,7 @@
     });
     var weekCount = Math.ceil(day / 7);
     var described = {};
+    grid.appendChild(week0Section());
     for (var week = 1; week <= weekCount; week++) {
       var from = (week - 1) * 7 + 1;
       var to = week * 7;

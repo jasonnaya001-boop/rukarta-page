@@ -62,5 +62,24 @@ window.RUKARTA_WEEK_NOTES = {
       es: { useful: 'Manipular objetos, limpiar, abrir y cerrar son acciones cotidianas. Estos verbos describen lo que haces con las cosas y lo que les pasa.' },
       sentences: ['Я мою посуду.', 'Закрой окно.', 'Она ловит мяч.']
     }
+  },
+  // Week 0: the alphabet and grammar before Week 1. It is not part of the schedule, so it has no category buttons.
+  week0: {
+    en: {
+      name: 'Russian alphabet and grammar',
+      useful: 'Before Week 1. It is a review if you already have A1 Russian, and a quick start if you do not. Week 0 is not counted in the schedule.',
+      parts: [
+        { name: 'Alphabet', useful: 'The 33 Cyrillic letters: reading, spelling and pronunciation, including the letters that do not exist in English.' },
+        { name: 'Grammar', useful: 'The present, past and future tenses, verb conjugation, and the basic noun cases, which the verbs depend on.' }
+      ]
+    },
+    es: {
+      name: 'Alfabeto y gram\u00e1tica rusos',
+      useful: 'Antes de la Semana 1. Es un repaso si ya tienes ruso A1, y un inicio r\u00e1pido si no lo tienes. La Semana 0 no cuenta en el calendario.',
+      parts: [
+        { name: 'Alfabeto', useful: 'Las 33 letras cir\u00edlicas: lectura, escritura y pronunciaci\u00f3n, incluidas las letras que no existen en espa\u00f1ol.' },
+        { name: 'Gram\u00e1tica', useful: 'Los tiempos presente, pasado y futuro, la conjugaci\u00f3n de los verbos y los casos b\u00e1sicos del sustantivo, de los que dependen los verbos.' }
+      ]
+    }
   }
 };
