@@ -1,5 +1,6 @@
 // Week 0: the Russian alphabet. Each letter shows the English sound and the closest Spanish letter,
-// and each syllable has a play button. The audio is the browser's own Russian voice, so no audio files are needed.
+// and each syllable has a play button. The play buttons play recorded clips from /course/week-0/audio/
+// (one MP3 per syllable). If a clip cannot load, the browser's own Russian voice is used instead.
 (function () {
   'use strict';
 
@@ -68,7 +69,20 @@
   var root = document.querySelector('[data-role="alphabet"]');
   if (!root) return;
 
-  var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  var canSpeak = 'Audio' in window;
+
+  // Romanized letters used for the clip file names (for example ё -> yo, ж -> zh, щ -> shch).
+  var LATIN = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'ye', 'ё': 'yo', 'ж': 'zh', 'з': 'z',
+    'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r',
+    'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch',
+    'ы': 'y', 'э': 'e', 'ю': 'yu', 'я': 'ya'
+  };
+
+  function clipUrl(syllable) {
+    var name = syllable.split('').map(function (c) { return LATIN[c] || c; }).join('');
+    return '/course/week-0/audio/' + name + '.mp3';
+  }
 
   function el(tag, className, content) {
     var node = document.createElement(tag);
@@ -77,23 +91,30 @@
     return node;
   }
 
-  // The browser's Russian voice, if it has one. Otherwise the browser uses its default voice.
-  function russianVoice() {
-    var voices = window.speechSynthesis.getVoices();
-    for (var i = 0; i < voices.length; i++) {
-      if (/^ru/i.test(voices[i].lang)) return voices[i];
-    }
-    return null;
-  }
-
-  function speak(syllable) {
+  // Fallback only: the browser's Russian voice, used if a clip cannot be played.
+  function speakWithBrowser(syllable) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
     window.speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(syllable);
     utterance.lang = 'ru-RU';
     utterance.rate = 0.8;
-    var voice = russianVoice();
-    if (voice) utterance.voice = voice;
+    var voices = window.speechSynthesis.getVoices();
+    for (var i = 0; i < voices.length; i++) {
+      if (/^ru/i.test(voices[i].lang)) { utterance.voice = voices[i]; break; }
+    }
     window.speechSynthesis.speak(utterance);
+  }
+
+  var currentClip = null;
+
+  function speak(syllable) {
+    if (currentClip) currentClip.pause();
+    var clip = new Audio(clipUrl(syllable));
+    currentClip = clip;
+    var played = clip.play();
+    if (played && played.catch) {
+      played.catch(function () { speakWithBrowser(syllable); });
+    }
   }
 
   function syllableCell(letter) {
