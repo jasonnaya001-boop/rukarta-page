@@ -71,7 +71,7 @@ window.RUKARTA_WEEK_NOTES = {
       useful: 'Before Week 1. It is a review if you already have A1 Russian, and a quick start if you do not. Week 0 is not counted in the schedule.'
     },
     es: {
-      name: 'Alfabeto y gram\u00e1tica rusos',
+      name: 'Alfabeto y gram\u00e1tica del ruso',
       link: 'week-0/',
       useful: 'Antes de la Semana 1. Es un repaso si ya tienes ruso A1, y un inicio r\u00e1pido si no lo tienes. La Semana 0 no cuenta en el calendario.'
     }
