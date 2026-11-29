@@ -362,3 +362,13 @@ footer a:hover { color: var(--ink); }
 .week-note__label { margin: 0 0 6px; font: 700 12px/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); }
 .week-note__sentences { margin: 0; padding: 0; list-style: none; }
 .week-note__sentences li { padding: 2px 0; font-size: 17px; color: var(--ink); }
+
+/* Week 0: the alphabet and grammar tables, and the buttons that play each syllable. */
+.plain { max-width: none; min-width: 560px; table-layout: auto; }
+.plain th, .plain td { text-align: left; vertical-align: top; }
+.plain th:nth-child(n+2), .plain td:nth-child(n+2) { width: auto; }
+.plain td:first-child { white-space: nowrap; }
+.alpha__letter { font: 700 20px/1.2 var(--display); color: var(--ink); }
+.say { display: inline-flex; align-items: center; height: 34px; margin: 0 8px 8px 0; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font: 600 15px var(--text); cursor: pointer; transition: box-shadow .15s ease, background .15s ease; }
+.say::before { content: "\25B6"; margin-right: 8px; font-size: 10px; color: var(--mint); }
+.say:hover, .say:focus-visible { box-shadow: inset 0 0 0 1px var(--mint); background: rgba(127, 224, 181, 0.05); }

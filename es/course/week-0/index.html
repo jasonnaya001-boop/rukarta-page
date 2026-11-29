@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Curso oficial de Rukarta: Semana 0</title>
-  <meta name="description" content="Semana 0 del curso oficial de Rukarta: el alfabeto ruso y la gramática de la que dependen los verbos." />
+  <meta name="description" content="Semana 0 del curso oficial de Rukarta: el alfabeto ruso con sonidos y sílabas, y la gramática de la que dependen los verbos." />
   <meta name="theme-color" content="#07170f" />
   <link rel="icon" type="image/png" href="../../../favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../styles.css?v=32" />
+  <link rel="stylesheet" href="../../../styles.css?v=33" />
 </head>
 <body>
 
@@ -36,10 +36,72 @@
       <p>Antes de la Semana 1, dedica una semana a lo básico. Es un repaso si ya tienes ruso A1, y un inicio rápido si no lo tienes. La Semana 0 no cuenta en el calendario.</p>
 
       <h2 class="pick">Alfabeto</h2>
-      <p>Las 33 letras cirílicas: lectura, escritura y pronunciación, incluidas las letras que no existen en español.</p>
+      <p>El ruso tiene 33 letras, cada una con forma mayúscula y minúscula. Las comparaciones con el inglés y el español son equivalencias aproximadas, no exactas. Toca una sílaba para escucharla.</p>
+      <div class="sched-wrap" data-role="alphabet"></div>
 
       <h2 class="pick">Gramática</h2>
-      <p>Los tiempos presente, pasado y futuro, la conjugación de los verbos y los casos básicos del sustantivo, de los que dependen los verbos.</p>
+      <p>Solo necesitas unos pocos puntos de gramática para leer los verbos de este curso. Los verbos cambian según el tiempo y la persona, y los sustantivos cambian su terminación según su función en la frase.</p>
+
+      <h3>Sustantivos: género</h3>
+      <p>Cada sustantivo ruso es masculino, femenino o neutro. La terminación es una pista:</p>
+      <ul class="goals">
+        <li><b>Masculino</b>: normalmente termina en consonante, como стол (mesa) o дом (casa).</li>
+        <li><b>Femenino</b>: normalmente termina en -а, -я o en el signo blando -ь, como книга (libro) o мать (madre).</li>
+        <li><b>Neutro</b>: normalmente termina en -о o -е, como окно (ventana) o море (mar).</li>
+      </ul>
+      <p>Plurales: книги (libros), окна (ventanas), столы (mesas).</p>
+
+      <h3>Casos</h3>
+      <p>Los sustantivos cambian su terminación según su función en la frase. Aquí tienes книга (libro) en los seis casos:</p>
+      <div class="sched-wrap">
+        <table class="sched plain">
+          <thead>
+            <tr><th scope="col">Caso</th><th scope="col">Pregunta</th><th scope="col">Forma</th><th scope="col">Ejemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nominativo</td><td>¿quién? ¿qué?</td><td>книга</td><td>Это книга. (Esto es un libro.)</td></tr>
+            <tr><td>Genitivo</td><td>¿de quién? ¿de qué?</td><td>книги</td><td>У меня нет книги. (No tengo libro.)</td></tr>
+            <tr><td>Dativo</td><td>¿a quién? ¿a qué?</td><td>книге</td><td>Я работаю по книге. (Trabajo según el libro.)</td></tr>
+            <tr><td>Acusativo</td><td>¿a quién? ¿qué?</td><td>книгу</td><td>Я читаю книгу. (Leo un libro.)</td></tr>
+            <tr><td>Instrumental</td><td>¿con quién? ¿con qué?</td><td>книгой</td><td>Он занят книгой. (Él está ocupado con un libro.)</td></tr>
+            <tr><td>Preposicional</td><td>¿sobre quién? ¿en qué?</td><td>книге</td><td>В книге есть картинки. (En el libro hay imágenes.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>En este sustantivo, el dativo y el preposicional se escriben igual, por eso книге aparece dos veces.</p>
+
+      <h3>Presente</h3>
+      <p>Los verbos cambian según la persona. Este es читать (leer). Su forma de diccionario termina en -ть:</p>
+      <div class="sched-wrap">
+        <table class="sched plain">
+          <thead>
+            <tr><th scope="col">Persona</th><th scope="col">Forma</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>я (yo)</td><td>читаю</td></tr>
+            <tr><td>ты (tú)</td><td>читаешь</td></tr>
+            <tr><td>он / она / оно (él / ella / ello)</td><td>читает</td></tr>
+            <tr><td>мы (nosotros)</td><td>читаем</td></tr>
+            <tr><td>вы (vosotros o usted, plural o formal)</td><td>читаете</td></tr>
+            <tr><td>они (ellos / ellas)</td><td>читают</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>En presente no hay una palabra para «es» o «son». Он врач. significa «Él es médico».</p>
+
+      <h3>Pasado</h3>
+      <p>En pasado, el verbo concuerda con el género del sujeto. El plural tiene una sola forma para todos:</p>
+      <ul class="goals">
+        <li>он читал (él leyó)</li>
+        <li>она читала (ella leyó)</li>
+        <li>оно читало (ello leyó)</li>
+        <li>они читали (ellos leyeron)</li>
+      </ul>
+
+      <h3>Futuro</h3>
+      <p>Para una acción que no está terminada, usa буду y el infinitivo: я буду читать (leeré).</p>
+      <p>Para una acción terminada, usa las terminaciones del presente: я прочитаю (lo leeré entero).</p>
+      <p>La mayoría de los verbos del curso vienen en pares, uno imperfectivo y otro perfectivo. La forma del futuro depende de cuál uses, y verás los dos en cada categoría.</p>
 
       <h2 class="pick">Siguiente paso</h2>
       <p>Cuando estés listo, empieza la Semana 1 con la primera categoría, Colocar y sostener.</p>
@@ -59,5 +121,6 @@
     </nav>
   </footer>
 
+  <script src="../../../course/week-0/week-0.js?v=1" defer></script>
 </body>
 </html>
