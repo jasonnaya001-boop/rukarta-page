@@ -225,10 +225,10 @@ h2 { font-size: clamp(30px, 3.8vw, 46px); }
 .course-page .pick { margin-top: 64px; margin-bottom: 12px; }
 .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
 .semester__title { margin: 40px 0 0; font: 700 20px/1.3 var(--display); color: var(--mint); letter-spacing: -0.01em; }
-/* A week's title with its category buttons beside it. On a narrow screen the buttons wrap under the title. */
-.week-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 32px; margin-top: 40px; }
-.week-head .semester__title { flex: none; min-width: 8ch; margin: 0; padding-top: 17px; }
-.week-head .cats { flex: 1 1 320px; min-width: 0; margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+/* A week's title, with its category buttons directly under it. */
+.week-head { margin-top: 40px; }
+.week-head .semester__title { margin: 0; }
+.week-head .cats { margin-top: 16px; }
 .cat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 600 17px/1.3 var(--text); text-decoration: none; transition: box-shadow .15s ease, background .15s ease; }
 .cat__num { flex: none; min-width: 2ch; font: 700 14px var(--text); color: var(--mint); font-variant-numeric: tabular-nums; }
 .cat__name { flex: 1; min-width: 0; }
