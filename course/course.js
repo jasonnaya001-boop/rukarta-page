@@ -20,6 +20,7 @@
       partNames: ['Part 1', 'Part 2'],
       week: function (n) { return 'Week ' + n; },
       whatLearn: 'What you will learn',
+      continued: '(continued)',
       sentencesLabel: 'Sentences you will understand',
       prefixTitle: 'Prefixes',
       review: 'Review',
@@ -47,6 +48,7 @@
       partNames: ['Parte 1', 'Parte 2'],
       week: function (n) { return 'Semana ' + n; },
       whatLearn: 'Lo que aprender\u00e1s',
+      continued: '(contin\u00faa)',
       sentencesLabel: 'Oraciones que entender\u00e1s',
       prefixTitle: 'Prefijos',
       review: 'Repaso',
@@ -230,7 +232,8 @@
   }
 
   // The "What you will learn" section under a week heading: one block per category in that week.
-  function weekNote(weekCategories) {
+  // A category that runs on from an earlier week shows only its name, not the description again.
+  function weekNote(weekCategories, described) {
     var notes = (window.RUKARTA_WEEK_NOTES && window.RUKARTA_WEEK_NOTES.categories) || {};
     var wrap = el('section', 'week-note');
     wrap.appendChild(el('p', 'week-note__title', text.whatLearn));
@@ -238,6 +241,12 @@
       var note = notes[category.id];
       if (!note) return;
       var block = el('div', 'week-note__cat');
+      if (described[category.id]) {
+        block.appendChild(el('h4', 'week-note__name', category[language] + ' ' + text.continued));
+        wrap.appendChild(block);
+        return;
+      }
+      described[category.id] = true;
       block.appendChild(el('h4', 'week-note__name', category[language]));
       block.appendChild(el('p', 'week-note__useful', note[language].useful));
       block.appendChild(el('p', 'week-note__label', text.sentencesLabel));
@@ -271,13 +280,14 @@
       start += group.length;
     });
     var weekCount = Math.ceil(day / 7);
+    var described = {};
     for (var week = 1; week <= weekCount; week++) {
       var from = (week - 1) * 7 + 1;
       var to = week * 7;
       var section = el('div', 'semester');
       section.appendChild(el('h3', 'semester__title', text.week(week)));
       var weekCategories = timeline.filter(function (entry) { return !(entry.first > to || entry.last < from); });
-      section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; })));
+      section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; }), described));
       var cards = el('div', 'cats');
       weekCategories.forEach(function (entry) {
         var card = el('a', 'cat');
