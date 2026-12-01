@@ -368,6 +368,8 @@ footer a:hover { color: var(--ink); }
 .week-note__label { margin: 0 0 6px; font: 700 12px/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); }
 .week-note__sentences { margin: 0; padding: 0; list-style: none; }
 .week-note__sentences li { padding: 2px 0; font-size: 17px; color: var(--ink); }
+.week-day__cat { margin: 0 0 8px; font: 700 12px/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.week-day__quiz { margin: 0; font-size: 16px; color: var(--muted); }
 
 /* Week 0: the alphabet and grammar tables, and the buttons that play each syllable. */
 .plain { max-width: none; min-width: 560px; table-layout: auto; }

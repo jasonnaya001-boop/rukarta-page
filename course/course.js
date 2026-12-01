@@ -28,6 +28,7 @@
         return 'Learn the prefix combinations for each verb, up to 5 a day. Words marked Review have no prefix or only one, so you just review them.';
       },
       quizTitle: function (n) { return 'Day ' + n + ': quiz'; },
+      quizLabel: 'Quiz',
       quizText: 'Take the quiz several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Rukarta Russian Verbs Exam \u00b7 Part ' + n; },
@@ -56,6 +57,7 @@
         return 'Aprende las combinaciones de prefijos de cada verbo, hasta 5 al d\u00eda. Las palabras marcadas Repaso no tienen prefijo o solo tienen uno, as\u00ed que solo las repasas.';
       },
       quizTitle: function (n) { return 'D\u00eda ' + n + ': examen'; },
+      quizLabel: 'Examen',
       quizText: 'Haz el examen varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Examen Rukarta de verbos rusos \u00b7 Parte ' + n; },
@@ -287,6 +289,28 @@
     return section;
   }
 
+  // The day-by-day words for one week. Each row is a study day (base verbs or prefixes) or a quiz day.
+  function weekDays(rows) {
+    var list = el('ol', 'days');
+    rows.forEach(function (row) {
+      var item = el('li');
+      item.appendChild(el('span', 'day', text.day(row.day)));
+      var body = el('div');
+      var kindName = row.kind === 'base' ? text.baseTitle : row.kind === 'prefix' ? text.prefixTitle : text.quizLabel;
+      body.appendChild(el('p', 'week-day__cat', row.category[language] + ' \u00b7 ' + kindName));
+      if (row.kind === 'quiz') {
+        body.appendChild(el('p', 'week-day__quiz', text.quizText));
+      } else {
+        var words = el('div', 'words');
+        row.verbs.forEach(function (entry) { words.appendChild(word(entry.verb, row.withPrefixes, entry.count, entry.from)); });
+        body.appendChild(words);
+      }
+      item.appendChild(body);
+      list.appendChild(item);
+    });
+    return list;
+  }
+
   // One list of weeks across both parts. A category takes its study days plus its quiz day,
   // and a week lists every category that has a day in it, so two can share a week.
   function renderCategories() {
@@ -296,13 +320,24 @@
     });
     var timeline = [];
     var partEnds = [];
+    // Every study day and quiz day in course order, so each week can list its own days.
+    var dayRows = [];
     var day = 0;
     var start = 0;
     SEMESTER_SIZES.forEach(function (size) {
       var group = ordered.slice(start, start + size);
       group.forEach(function (category, offset) {
-        var length = plan(category).studyDays + 1;
-        timeline.push({ category: category, number: start + offset + 1, first: day + 1, last: day + length });
+        var planned = plan(category);
+        var length = planned.studyDays + 1;
+        var first = day + 1;
+        timeline.push({ category: category, number: start + offset + 1, first: first, last: day + length });
+        planned.baseDays.forEach(function (verbs, index) {
+          dayRows.push({ day: first + index, category: category, kind: 'base', verbs: verbs, withPrefixes: false });
+        });
+        planned.prefixDays.forEach(function (verbs, index) {
+          dayRows.push({ day: first + planned.baseDays.length + index, category: category, kind: 'prefix', verbs: verbs, withPrefixes: true });
+        });
+        dayRows.push({ day: first + planned.studyDays, category: category, kind: 'quiz' });
         day += length;
       });
       partEnds.push(day);
@@ -321,6 +356,7 @@
       section.appendChild(head);
       var weekCategories = timeline.filter(function (entry) { return !(entry.first > to || entry.last < from); });
       section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; }), described));
+      section.appendChild(weekDays(dayRows.filter(function (row) { return row.day >= from && row.day <= to; })));
       var cards = el('div', 'cats');
       weekCategories.forEach(function (entry) {
         // Each category has one button: the week it starts. Later weeks only name it.
