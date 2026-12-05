@@ -28,9 +28,9 @@
         return 'Learn the prefix combinations for each verb, up to 5 a day. Words marked Review have no prefix or only one, so you just review them.';
       },
       quizTitle: function (n) { return 'Day ' + n + ': quiz'; },
+      quizRecallTitle: function (n) { return 'Day ' + n + ': quiz and recall exercise'; },
       quizLabel: 'Quiz',
       quizText: 'Take the quiz several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
-      recallTitle: function (n) { return 'Day ' + n + ': recall exam'; },
       recallText: 'Type each infinitive from the meaning and a blanked sentence. The Russian word stays hidden until you check. Misses go on a review list.',
       recallStart: 'Start the recall exam',
       title: function (name) { return 'Rukarta: ' + name; },
@@ -60,9 +60,9 @@
         return 'Aprende las combinaciones de prefijos de cada verbo, hasta 5 al d\u00eda. Las palabras marcadas Repaso no tienen prefijo o solo tienen uno, as\u00ed que solo las repasas.';
       },
       quizTitle: function (n) { return 'D\u00eda ' + n + ': examen'; },
+      quizRecallTitle: function (n) { return 'D\u00eda ' + n + ': examen y ejercicio de recuerdo'; },
       quizLabel: 'Examen',
       quizText: 'Haz el examen varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
-      recallTitle: function (n) { return 'D\u00eda ' + n + ': examen de recuerdo'; },
       recallText: 'Escribe cada infinitivo a partir del significado y una oraci\u00f3n con el verbo en blanco. La palabra rusa permanece oculta hasta que compruebes. Los fallos van a una lista de repaso.',
       recallStart: 'Empezar el examen de recuerdo',
       title: function (name) { return 'Rukarta: ' + name; },
@@ -381,20 +381,19 @@
     schedule.appendChild(stage(text.baseTitle, text.baseText, baseDays, 1, false));
     schedule.appendChild(stage(text.prefixTitle, text.prefixText(), prefixDays, baseDays.length + 1, true));
     var quiz = el('section', 'stage');
-    quiz.appendChild(el('h2', '', text.quizTitle(quizDay)));
+    // Placing & holding: one Day heading for both the app quiz and the typed recall exercise.
+    quiz.appendChild(el('h2', '', category.id === 'placing'
+      ? text.quizRecallTitle(quizDay)
+      : text.quizTitle(quizDay)));
     quiz.appendChild(el('p', '', text.quizText));
-    schedule.appendChild(quiz);
-    // Placing & holding ends with a typed recall exam: meaning + blanked sentence, no lemma shown.
     if (category.id === 'placing') {
-      var recall = el('section', 'stage');
-      recall.appendChild(el('h2', '', text.recallTitle(quizDay)));
-      recall.appendChild(el('p', '', text.recallText));
+      quiz.appendChild(el('p', '', text.recallText));
       var start = el('a', 'btn btn--mint');
       start.href = '#placing-exam';
       start.textContent = text.recallStart;
-      recall.appendChild(start);
-      schedule.appendChild(recall);
+      quiz.appendChild(start);
     }
+    schedule.appendChild(quiz);
     document.title = text.title(category[language]);
   }
 
