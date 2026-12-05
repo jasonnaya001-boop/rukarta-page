@@ -387,7 +387,7 @@
     // Placing & holding ends with a typed recall exam: meaning + blanked sentence, no lemma shown.
     if (category.id === 'placing') {
       var recall = el('section', 'stage');
-      recall.appendChild(el('h2', '', text.recallTitle(quizDay + 1)));
+      recall.appendChild(el('h2', '', text.recallTitle(quizDay)));
       recall.appendChild(el('p', '', text.recallText));
       var start = el('a', 'btn btn--mint');
       start.href = '#placing-exam';
