@@ -30,6 +30,9 @@
       quizTitle: function (n) { return 'Day ' + n + ': quiz'; },
       quizLabel: 'Quiz',
       quizText: 'Take the quiz several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
+      recallTitle: function (n) { return 'Day ' + n + ': recall exam'; },
+      recallText: 'Type each infinitive from the meaning and a blanked sentence. The Russian word stays hidden until you check. Misses go on a review list.',
+      recallStart: 'Start the recall exam',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Rukarta Russian Verbs Exam \u00b7 Part ' + n; },
       examNote: '80 questions, entirely in Russian.',
@@ -59,6 +62,9 @@
       quizTitle: function (n) { return 'D\u00eda ' + n + ': examen'; },
       quizLabel: 'Examen',
       quizText: 'Haz el examen varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
+      recallTitle: function (n) { return 'D\u00eda ' + n + ': examen de recuerdo'; },
+      recallText: 'Escribe cada infinitivo a partir del significado y una oraci\u00f3n con el verbo en blanco. La palabra rusa permanece oculta hasta que compruebes. Los fallos van a una lista de repaso.',
+      recallStart: 'Empezar el examen de recuerdo',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Examen Rukarta de verbos rusos \u00b7 Parte ' + n; },
       examNote: '80 preguntas, totalmente en ruso.',
@@ -378,6 +384,17 @@
     quiz.appendChild(el('h2', '', text.quizTitle(quizDay)));
     quiz.appendChild(el('p', '', text.quizText));
     schedule.appendChild(quiz);
+    // Placing & holding ends with a typed recall exam: meaning + blanked sentence, no lemma shown.
+    if (category.id === 'placing') {
+      var recall = el('section', 'stage');
+      recall.appendChild(el('h2', '', text.recallTitle(quizDay + 1)));
+      recall.appendChild(el('p', '', text.recallText));
+      var start = el('a', 'btn btn--mint');
+      start.href = '#placing-exam';
+      start.textContent = text.recallStart;
+      recall.appendChild(start);
+      schedule.appendChild(recall);
+    }
     document.title = text.title(category[language]);
   }
 
@@ -392,6 +409,12 @@
     var id = decodeURIComponent(window.location.hash.slice(1));
     // The exam pages (#exam-1, #exam-2) are drawn by exam.js, which shows and hides its own section.
     if (window.RUKARTA_EXAMS_ENABLED === true && /^exam-[12]$/.test(id)) {
+      home.hidden = true;
+      view.hidden = true;
+      return;
+    }
+    // The placing recall exam (#placing-exam) is drawn by placing-exam.js.
+    if (id === 'placing-exam') {
       home.hidden = true;
       view.hidden = true;
       return;
