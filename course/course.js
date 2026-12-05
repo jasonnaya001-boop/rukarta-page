@@ -31,6 +31,7 @@
       quizRecallTitle: function (n) { return 'Day ' + n + ': quiz and recall exercise'; },
       quizLabel: 'Quiz',
       quizText: 'Take the quiz several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
+      placingQuizText: 'Take the quiz in Rukarta several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
       recallText: 'Type each infinitive from the meaning and a blanked sentence. The Russian word stays hidden until you check. Misses go on a review list.',
       recallStart: 'Start the recall exam',
       title: function (name) { return 'Rukarta: ' + name; },
@@ -63,6 +64,7 @@
       quizRecallTitle: function (n) { return 'D\u00eda ' + n + ': examen y ejercicio de recuerdo'; },
       quizLabel: 'Examen',
       quizText: 'Haz el examen varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
+      placingQuizText: 'Haz el examen en Rukarta varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
       recallText: 'Escribe cada infinitivo a partir del significado y una oraci\u00f3n con el verbo en blanco. La palabra rusa permanece oculta hasta que compruebes. Los fallos van a una lista de repaso.',
       recallStart: 'Empezar el examen de recuerdo',
       title: function (name) { return 'Rukarta: ' + name; },
@@ -385,8 +387,9 @@
     quiz.appendChild(el('h2', '', category.id === 'placing'
       ? text.quizRecallTitle(quizDay)
       : text.quizTitle(quizDay)));
-    quiz.appendChild(el('p', '', text.quizText));
+    quiz.appendChild(el('p', '', category.id === 'placing' ? text.placingQuizText : text.quizText));
     if (category.id === 'placing') {
+      quiz.appendChild(el('hr', 'stage-divider'));
       quiz.appendChild(el('p', '', text.recallText));
       var start = el('a', 'btn btn--mint');
       start.href = '#placing-exam';
