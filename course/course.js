@@ -28,12 +28,9 @@
         return 'Learn the prefix combinations for each verb, up to 5 a day. Words marked Review have no prefix or only one, so you just review them.';
       },
       quizTitle: function (n) { return 'Day ' + n + ': quiz'; },
-      quizRecallTitle: function (n) { return 'Day ' + n + ': quiz and recall exercise'; },
       quizLabel: 'Quiz',
       quizText: 'Take the quiz several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
       placingQuizText: 'Take the quiz in Rukarta several times today, in sets of 10 sentences. Review the verbs you miss between attempts.',
-      recallText: 'Type each infinitive from the meaning and a blanked sentence. The Russian word stays hidden until you check. Misses go on a review list.',
-      recallStart: 'Start the recall exam',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Rukarta Russian Verbs Exam \u00b7 Part ' + n; },
       examNote: '80 questions, entirely in Russian.',
@@ -61,12 +58,9 @@
         return 'Aprende las combinaciones de prefijos de cada verbo, hasta 5 al d\u00eda. Las palabras marcadas Repaso no tienen prefijo o solo tienen uno, as\u00ed que solo las repasas.';
       },
       quizTitle: function (n) { return 'D\u00eda ' + n + ': examen'; },
-      quizRecallTitle: function (n) { return 'D\u00eda ' + n + ': examen y ejercicio de recuerdo'; },
       quizLabel: 'Examen',
       quizText: 'Haz el examen varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
       placingQuizText: 'Haz el examen en Rukarta varias veces hoy, en series de 10 oraciones. Repasa los verbos que fallaste entre intentos.',
-      recallText: 'Escribe cada infinitivo a partir del significado y una oraci\u00f3n con el verbo en blanco. La palabra rusa permanece oculta hasta que compruebes. Los fallos van a una lista de repaso.',
-      recallStart: 'Empezar el examen de recuerdo',
       title: function (name) { return 'Rukarta: ' + name; },
       examTitle: function (n) { return 'Examen Rukarta de verbos rusos \u00b7 Parte ' + n; },
       examNote: '80 preguntas, totalmente en ruso.',
@@ -383,19 +377,8 @@
     schedule.appendChild(stage(text.baseTitle, text.baseText, baseDays, 1, false));
     schedule.appendChild(stage(text.prefixTitle, text.prefixText(), prefixDays, baseDays.length + 1, true));
     var quiz = el('section', 'stage');
-    // Placing & holding: one Day heading for both the app quiz and the typed recall exercise.
-    quiz.appendChild(el('h2', '', category.id === 'placing'
-      ? text.quizRecallTitle(quizDay)
-      : text.quizTitle(quizDay)));
+    quiz.appendChild(el('h2', '', text.quizTitle(quizDay)));
     quiz.appendChild(el('p', '', category.id === 'placing' ? text.placingQuizText : text.quizText));
-    if (category.id === 'placing') {
-      quiz.appendChild(el('hr', 'stage-divider'));
-      quiz.appendChild(el('p', '', text.recallText));
-      var start = el('a', 'btn btn--mint');
-      start.href = '#placing-exam';
-      start.textContent = text.recallStart;
-      quiz.appendChild(start);
-    }
     schedule.appendChild(quiz);
     document.title = text.title(category[language]);
   }
@@ -411,12 +394,6 @@
     var id = decodeURIComponent(window.location.hash.slice(1));
     // The exam pages (#exam-1, #exam-2) are drawn by exam.js, which shows and hides its own section.
     if (window.RUKARTA_EXAMS_ENABLED === true && /^exam-[12]$/.test(id)) {
-      home.hidden = true;
-      view.hidden = true;
-      return;
-    }
-    // The placing recall exam (#placing-exam) is drawn by placing-exam.js.
-    if (id === 'placing-exam') {
       home.hidden = true;
       view.hidden = true;
       return;
