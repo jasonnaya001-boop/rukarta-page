@@ -252,12 +252,20 @@
       if (!note) return;
       var block = el('div', 'week-note__cat');
       if (described[category.id]) {
-        block.appendChild(el('h4', 'week-note__name', category[language] + ' ' + text.continued));
+        var continued = el('h4', 'week-note__name');
+        var continuedLink = el('a', '', category[language] + ' ' + text.continued);
+        continuedLink.href = '#' + category.id;
+        continued.appendChild(continuedLink);
+        block.appendChild(continued);
         wrap.appendChild(block);
         return;
       }
       described[category.id] = true;
-      block.appendChild(el('h4', 'week-note__name', category[language]));
+      var name = el('h4', 'week-note__name');
+      var nameLink = el('a', '', category[language]);
+      nameLink.href = '#' + category.id;
+      name.appendChild(nameLink);
+      block.appendChild(name);
       block.appendChild(el('p', 'week-note__useful', note[language].useful));
       block.appendChild(el('p', 'week-note__label', text.sentencesLabel));
       var list = el('ul', 'week-note__sentences');
@@ -305,7 +313,12 @@
       item.appendChild(el('span', 'day', text.day(row.day)));
       var body = el('div');
       var kindName = row.kind === 'base' ? text.baseTitle : row.kind === 'prefix' ? text.prefixTitle : text.quizLabel;
-      body.appendChild(el('p', 'week-day__cat', row.category[language] + ' \u00b7 ' + kindName));
+      var catLine = el('p', 'week-day__cat');
+      var catLink = el('a', '', row.category[language]);
+      catLink.href = '#' + row.category.id;
+      catLine.appendChild(catLink);
+      catLine.appendChild(document.createTextNode(' \u00b7 ' + kindName));
+      body.appendChild(catLine);
       if (row.kind === 'quiz') {
         body.appendChild(el('p', 'week-day__quiz', text.quizText));
       } else {
@@ -361,6 +374,18 @@
       // The week's title and its category buttons share one row, so the buttons sit beside the week they start in.
       var head = el('div', 'week-head');
       head.appendChild(el('h3', 'semester__title', text.week(week)));
+      var starting = timeline.filter(function (entry) { return entry.first >= from && entry.first <= to; });
+      if (starting.length) {
+        var cards = el('div', 'cats');
+        starting.forEach(function (entry) {
+          var card = el('a', 'cat');
+          card.href = '#' + entry.category.id;
+          card.appendChild(el('span', 'cat__num', String(entry.number)));
+          card.appendChild(el('span', 'cat__name', entry.category[language]));
+          cards.appendChild(card);
+        });
+        head.appendChild(cards);
+      }
       section.appendChild(head);
       var weekCategories = timeline.filter(function (entry) { return !(entry.first > to || entry.last < from); });
       section.appendChild(weekNote(weekCategories.map(function (entry) { return entry.category; }), described));
